@@ -1,0 +1,424 @@
+/* https://restcountries.com/v3.1/all?fields=name,capital,currencies,flags,languages,region,subregion,population,area,borders */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.body {
+  font-family: "Nunito Sans", sans-serif;
+  max-width: 2000px;
+  width: 100%;
+  max-height: 100vh;
+  overflow-x: hidden;
+  background-color: hsla(0, 5%, 69%, 0.841);
+}
+
+.dark{
+  background-color: hsl(208, 27%, 20%);
+	color: #9fabbbd3 !important;
+}
+
+body:has(.switch__input:checked .dark) {
+	
+}
+
+header {
+  background-color: inherit;
+  font-family: "Nunito", sans-serif;
+  max-width: 2000px;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  justify-content: space-between;
+  margin-inline: auto;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+:root {
+	
+
+	--trans-dur: 0.3s;
+	--trans-timing: cubic-bezier(0.76,0.05,0.24,0.95);
+	--trans-timing-in: cubic-bezier(0.76,0.05,0.86,0.06);
+	--trans-timing-out: cubic-bezier(0.05,0.76,0.06,0.86);
+	font-size: calc(40px + (80 - 40) * (100vw - 320px) / (2560 - 320));
+}
+body,
+input {
+	color: var(--fg);
+	font: 1em/1.5 sans-serif;
+}
+body {
+	background-color: var(--bg);
+	height: 100vh;
+	transition:
+		background-color var(--trans-dur),
+		color var(--trans-dur);
+}
+.switch {
+	margin: auto;
+	position: relative;
+}
+.switch__icon,
+.switch__input {
+	display: block;
+}
+.switch__icon {
+	position: absolute;
+	top: 0.375em;
+	right: 0.375em;
+	width: 0.75em;
+	height: 0.75em;
+	transition:
+		opacity calc(var(--trans-dur) / 2),
+		transform calc(var(--trans-dur) / 2);
+}
+.switch__icon polyline {
+	transition: stroke-dashoffset calc(var(--trans-dur) / 2);
+}
+.switch__icon--light,
+.switch__icon--light polyline {
+	transition-delay: calc(var(--trans-dur) / 2);
+	transition-timing-function: var(--trans-timing-out);
+}
+.switch__icon--dark {
+	opacity: 0;
+	transform: translateX(-0.75em) rotate(30deg) scale(0.75);
+	transition-timing-function: var(--trans-timing-in);
+}
+.switch__input {
+	background-color: hsl(210,90%,70%);
+	border-radius: 0.75em;
+	box-shadow:
+		0 0 0 0.125em hsla(var(--hue),90%,50%,0),
+		0.125em 0.125em 0.25em hsla(var(--hue),90%,10%,0.2);
+	outline: transparent;
+	position: relative;
+	width: 3em;
+	height: 1.5em;
+	-webkit-appearance: none;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color var(--trans-dur) var(--trans-timing),
+		box-shadow 0.15s linear;
+}
+.switch__input:focus-visible {
+	box-shadow:
+		0 0 0 0.125em hsl(var(--hue),90%,50%),
+		0.125em 0.125em 0.25em hsla(var(--hue),90%,10%,0.2);
+}
+.switch__input:before,
+.switch__input:after {
+	content: "";
+	display: block;
+	position: absolute;
+}
+.switch__input:before {
+	background-color: hsl(50,90%,50%);
+	border-radius: inherit;
+	mask-image: linear-gradient(120deg,hsl(0,0%,0%) 20%,hsla(0,0%,0%,0) 80%);
+	-webkit-mask-image: linear-gradient(120deg,hsl(0,0%,0%) 20%,hsla(0,0%,0%,0) 80%);
+	inset: 0;
+	transition: background-color var(--trans-dur) var(--trans-timing);
+}
+.switch__input:after {
+	background-color: hsl(0,0%,100%);
+	border-radius: 50%;
+	box-shadow: 0.05em 0.05em 0.05em hsla(var(--hue),90%,10%,0.1);
+	top: 0.125em;
+	left: 0.125em;
+	width: 1.25em;
+	height: 1.25em;
+	transition:
+		background-color var(--trans-dur) var(--trans-timing),
+		transform var(--trans-dur) var(--trans-timing);
+	z-index: 1;
+}
+.switch__input:checked {
+	background-color: hsl(290,90%,40%);
+}
+.switch__input:checked:before {
+	background-color: hsl(220,90%,40%);
+}
+.switch__input:checked:after {
+	background-color: hsl(0,0%,0%);
+	transform: translateX(1.5em);
+}
+.switch__input:checked ~ .switch__icon--light,
+.switch__input:checked ~ .switch__icon--light polyline {
+	transition-delay: 0s;
+	transition-timing-function: var(--trans-timing-in);
+}
+.switch__input:checked ~ .switch__icon--light {
+	opacity: 0;
+	transform: translateX(-0.75em) rotate(-30deg) scale(0.75);
+}
+.switch__input:checked ~ .switch__icon--light polyline {
+	stroke-dashoffset: 1.5;
+}
+.switch__input:checked ~ .switch__icon--dark {
+	opacity: 1;
+	transform: translateX(-1.5em);
+	transition-delay: calc(var(--trans-dur) / 2);
+	transition-timing-function: var(--trans-timing-out);
+}
+.switch__sr {
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+}
+
+header .title {
+  font-size: 26px;
+  font-weight: 800;
+  margin-left: 60px;
+}
+
+header .mode {
+  display: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  margin-right: 60px;
+  cursor: pointer;
+}
+
+.searchFilter {
+  max-width: 2000px;
+  display: flex;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding: 0px 0px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.searchFilter .search {
+  background-position: hsl(0, 100%, 100%);
+  padding: 10px 10px;
+  height: 60px;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  box-shadow: 0px 1px 4px 1px rgba(0, 0, 0, 0.16);
+  background-color: inherit;
+  cursor: pointer;
+  font-family: "Nunito", sans-serif;
+  margin-left: 80px;
+}
+
+.search .searchIcon {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.search input {
+  background-color: inherit;
+  margin: 0 auto;
+  max-width: 400px;
+  height: 46px;
+  border: none;
+  font-family: inherit;
+  padding-left: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  color: inherit;
+}
+
+.search input::placeholder {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: inherit;
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.searchFilter .filterContinents {
+  max-width: 260px;
+  height: 60px; 
+  color: inherit;
+  margin-right: 80px;
+}
+
+.filterContinents #filter {
+  border: none;
+  height: 60px;
+  margin-top: 10px;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  box-shadow: 0px 1px 4px 1px rgba(0, 0, 0, 0.16);
+  background-color: inherit;
+  font-weight: 400;
+  font-size: 18px;
+  font-family: "Nunito Sans", sans-serif;
+  color: inherit;
+  cursor: pointer;
+  outline-style: none;
+}
+
+.countriesContainer{
+  background-color: inherit;
+  max-width: 2000px;
+  margin: 80px auto;
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 80px !important;
+}
+
+.country-card{
+  width: 280px;
+  height: 340px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 1px 4px 4px rgba(0, 0, 0, 0.16);
+  font-family: 'Nunito Sans', sans-serif;
+  background-color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.country-card img{
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.country-name{
+  margin: 12px 0px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.card-text{
+  padding-inline: 16px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #9ca3acd3;
+  line-height: 24px;
+  text-align: left;
+}
+
+.country-card:hover{
+  transform: scale(1.025);
+  transition: 0.3s ease-in-out;
+  box-shadow: 0px 1px 6px 6px rgba(0, 0, 0, 0.16);
+}
+
+.country-detail-page{
+  max-width: 2000px;
+  margin: 0 auto;;
+}
+
+.country-container{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 80px;
+  margin-left: 120px;
+}
+
+.back-btn{
+  padding: 10px 20px;
+  background-color: inherit;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0px 1px 4px 1px rgba(0, 0, 0, 0.16);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  margin-top: 80px;
+  margin-left: 80px;
+  color: inherit;
+}
+
+.country-flag img{
+  max-width: 550px;
+  min-width: 300px;
+  min-height: 350px;
+  max-height: 600px;
+  overflow: hidden;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 32px;
+  box-shadow: 0px 4px 8px 4px rgba(0, 0, 0, 0.16);
+}
+
+.country-info{
+  max-width: 775px;
+  min-height: 400px;
+  text-align: left;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+  line-height: 28px;
+  padding: 32px;
+}
+
+.country-details{
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.country-name1{
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: inherit;
+  margin-bottom: 40px;
+}
+
+.border-countries{
+  display: flex;
+  align-items: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+.border-title{
+  margin-right: 20px;
+}
+
+.border-country-span{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.border-span{
+  padding: 6px 20px;
+  border-radius: 8px;
+  background-color: inherit;
+  box-shadow: 0px 1px 4px 1px rgba(0, 0, 0, 0.16);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+  margin-right: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+
+
+
+
